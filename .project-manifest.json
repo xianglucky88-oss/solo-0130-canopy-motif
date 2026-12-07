@@ -1,0 +1,416 @@
+{
+  "project_shape": "fullstack",
+  "name": "林声找句",
+  "modules": [
+    {
+      "id": "wave",
+      "path": "domain/wave.js",
+      "responsibility": "pcmBytes 实现的领域或界面操作",
+      "used_by": [
+        "wave"
+      ]
+    },
+    {
+      "id": "samples",
+      "path": "domain/samples.js",
+      "responsibility": "decode 实现的领域或界面操作",
+      "used_by": [
+        "wave"
+      ]
+    },
+    {
+      "id": "validate",
+      "path": "domain/validate.js",
+      "responsibility": "InputError、assertInput、range 实现的领域或界面操作",
+      "used_by": [
+        "wave"
+      ]
+    },
+    {
+      "id": "run",
+      "path": "domain/run.js",
+      "responsibility": "校验并组装一次完整业务计算",
+      "used_by": [
+        "wave",
+        "window",
+        "ridge",
+        "motif",
+        "search",
+        "suppression",
+        "boundary",
+        "preview",
+        "report",
+        "budget"
+      ]
+    },
+    {
+      "id": "frames",
+      "path": "domain/frames.js",
+      "responsibility": "analyze 实现的领域或界面操作",
+      "used_by": [
+        "window",
+        "search",
+        "boundary",
+        "budget"
+      ]
+    },
+    {
+      "id": "window",
+      "path": "domain/window.js",
+      "responsibility": "hann、frameSignal 实现的领域或界面操作",
+      "used_by": [
+        "window"
+      ]
+    },
+    {
+      "id": "settings",
+      "path": "domain/settings.js",
+      "responsibility": "settings 实现的领域或界面操作",
+      "used_by": [
+        "window",
+        "motif",
+        "budget"
+      ]
+    },
+    {
+      "id": "fft",
+      "path": "domain/fft.js",
+      "responsibility": "spectrum 实现的领域或界面操作",
+      "used_by": [
+        "ridge"
+      ]
+    },
+    {
+      "id": "ridge",
+      "path": "domain/ridge.js",
+      "responsibility": "ridges 实现的领域或界面操作",
+      "used_by": [
+        "ridge"
+      ]
+    },
+    {
+      "id": "noise",
+      "path": "domain/noise.js",
+      "responsibility": "floorOf 实现的领域或界面操作",
+      "used_by": [
+        "ridge"
+      ]
+    },
+    {
+      "id": "motif",
+      "path": "domain/motif.js",
+      "responsibility": "motif 实现的领域或界面操作",
+      "used_by": [
+        "motif",
+        "search"
+      ]
+    },
+    {
+      "id": "similarity",
+      "path": "domain/similarity.js",
+      "responsibility": "evaluate 实现的领域或界面操作",
+      "used_by": [
+        "motif",
+        "search"
+      ]
+    },
+    {
+      "id": "search",
+      "path": "domain/search.js",
+      "responsibility": "scan 实现的领域或界面操作",
+      "used_by": [
+        "search",
+        "suppression",
+        "boundary",
+        "report",
+        "budget"
+      ]
+    },
+    {
+      "id": "suppression",
+      "path": "domain/suppression.js",
+      "responsibility": "select 实现的领域或界面操作",
+      "used_by": [
+        "suppression"
+      ]
+    },
+    {
+      "id": "timeline",
+      "path": "domain/timeline.js",
+      "responsibility": "timing、seconds 实现的领域或界面操作",
+      "used_by": [
+        "suppression",
+        "boundary",
+        "report"
+      ]
+    },
+    {
+      "id": "spectrogram",
+      "path": "domain/spectrogram.js",
+      "responsibility": "overview 实现的领域或界面操作",
+      "used_by": [
+        "preview"
+      ]
+    },
+    {
+      "id": "waveform",
+      "path": "domain/waveform.js",
+      "responsibility": "envelope 实现的领域或界面操作",
+      "used_by": [
+        "preview"
+      ]
+    },
+    {
+      "id": "web:frequency-view",
+      "path": "web/frequency-view.js",
+      "responsibility": "frequencyView 实现的领域或界面操作",
+      "used_by": [
+        "preview"
+      ]
+    },
+    {
+      "id": "web:sound",
+      "path": "web/sound.js",
+      "responsibility": "recording 实现的领域或界面操作",
+      "used_by": [
+        "preview"
+      ]
+    },
+    {
+      "id": "report",
+      "path": "domain/report.js",
+      "responsibility": "observations 实现的领域或界面操作",
+      "used_by": [
+        "report"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wave",
+      "name": "原音解码与时间坐标",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "按 RIFF 长度和 PCM 帧规格得到时标",
+      "failure": "拒绝截断文件及不支持的编码",
+      "verification": "node tools/check.js wave",
+      "steps": [
+        "由 run 验证输入并运行原音解码与时间坐标",
+        "按 RIFF 长度和 PCM 帧规格得到时标"
+      ],
+      "module_ids": [
+        "wave",
+        "samples",
+        "validate",
+        "run"
+      ]
+    },
+    {
+      "id": "window",
+      "name": "分帧与观测边缘",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "仅分析完整加窗帧并记录实际覆盖范围",
+      "failure": "帧长超过录音长度则拒绝",
+      "verification": "node tools/check.js window",
+      "steps": [
+        "由 run 验证输入并运行分帧与观测边缘",
+        "仅分析完整加窗帧并记录实际覆盖范围"
+      ],
+      "module_ids": [
+        "frames",
+        "window",
+        "settings",
+        "run"
+      ]
+    },
+    {
+      "id": "ridge",
+      "name": "谱脊与背景抑制",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "按峰底比保留足够突出的频率",
+      "failure": "背景未达峰底比时没有对应候选谱脊",
+      "verification": "node tools/check.js ridge",
+      "steps": [
+        "由 run 验证输入并运行谱脊与背景抑制",
+        "按峰底比保留足够突出的频率"
+      ],
+      "module_ids": [
+        "fft",
+        "ridge",
+        "noise",
+        "run"
+      ]
+    },
+    {
+      "id": "motif",
+      "name": "模板与频带",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "轮廓以采样率对应的频带核验",
+      "failure": "模板时间序或频率越界则拒绝",
+      "verification": "node tools/check.js motif",
+      "steps": [
+        "由 run 验证输入并运行模板与频带",
+        "轮廓以采样率对应的频带核验"
+      ],
+      "module_ids": [
+        "motif",
+        "settings",
+        "similarity",
+        "run"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "片段搜索与相似度",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "多个合法速度下定位匹配区间",
+      "failure": "匹配覆盖或得分不足则跳过",
+      "verification": "node tools/check.js search",
+      "steps": [
+        "由 run 验证输入并运行片段搜索与相似度",
+        "多个合法速度下定位匹配区间"
+      ],
+      "module_ids": [
+        "search",
+        "similarity",
+        "frames",
+        "motif",
+        "run"
+      ]
+    },
+    {
+      "id": "suppression",
+      "name": "候选竞争",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "保留多个不互相竞争的鸣句区间",
+      "failure": "和更强候选重叠超限时压掉弱候选",
+      "verification": "node tools/check.js suppression",
+      "steps": [
+        "由 run 验证输入并运行候选竞争",
+        "保留多个不互相竞争的鸣句区间"
+      ],
+      "module_ids": [
+        "suppression",
+        "search",
+        "timeline",
+        "run"
+      ]
+    },
+    {
+      "id": "boundary",
+      "name": "事件区间与连续性",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "以样本索引和采样率表达真实候选区间",
+      "failure": "未分析片尾不产生虚假候选区间",
+      "verification": "node tools/check.js boundary",
+      "steps": [
+        "由 run 验证输入并运行事件区间与连续性",
+        "以样本索引和采样率表达真实候选区间"
+      ],
+      "module_ids": [
+        "timeline",
+        "frames",
+        "search",
+        "run"
+      ]
+    },
+    {
+      "id": "preview",
+      "name": "证据时频图与试听",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "时频图与原音共用候选时标",
+      "failure": "无音频起点时不尝试执行候选试听",
+      "verification": "node tools/check.js preview",
+      "steps": [
+        "由 run 验证输入并运行证据时频图与试听",
+        "时频图与原音共用候选时标"
+      ],
+      "module_ids": [
+        "spectrogram",
+        "waveform",
+        "web:frequency-view",
+        "web:sound",
+        "run"
+      ]
+    },
+    {
+      "id": "report",
+      "name": "候选报告",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "报告带候选得分和频率证据",
+      "failure": "无匹配时输出空候选数组",
+      "verification": "node tools/check.js report",
+      "steps": [
+        "由 run 验证输入并运行候选报告",
+        "报告带候选得分和频率证据"
+      ],
+      "module_ids": [
+        "report",
+        "timeline",
+        "search",
+        "run"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "有界离线运行",
+      "entry": "POST /api/canopy-motif/scan",
+      "success": "在有界 FFT 帧和速度集合内搜索",
+      "failure": "超出资源预算的组合返回输入错误",
+      "verification": "node tools/check.js budget",
+      "steps": [
+        "由 run 验证输入并运行有界离线运行",
+        "在有界 FFT 帧和速度集合内搜索"
+      ],
+      "module_ids": [
+        "settings",
+        "frames",
+        "search",
+        "run"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "wave",
+        "description": "按 RIFF 长度和 PCM 帧规格得到时标"
+      },
+      {
+        "id": "window",
+        "description": "仅分析完整加窗帧并记录实际覆盖范围"
+      },
+      {
+        "id": "ridge",
+        "description": "按峰底比保留足够突出的频率"
+      },
+      {
+        "id": "motif",
+        "description": "轮廓以采样率对应的频带核验"
+      },
+      {
+        "id": "search",
+        "description": "多个合法速度下定位匹配区间"
+      },
+      {
+        "id": "suppression",
+        "description": "保留多个不互相竞争的鸣句区间"
+      },
+      {
+        "id": "boundary",
+        "description": "以样本索引和采样率表达真实候选区间"
+      },
+      {
+        "id": "preview",
+        "description": "时频图与原音共用候选时标"
+      },
+      {
+        "id": "report",
+        "description": "报告带候选得分和频率证据"
+      },
+      {
+        "id": "budget",
+        "description": "在有界 FFT 帧和速度集合内搜索"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>林声找句</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="masthead"><p>声学・鸣句筛查</p><h1>林声找句</h1><p class="subtitle">用鸣句轮廓筛查录音，按时频证据回听候选。</p></header>
+  <main id="workbench">
+    <section class="workspace" aria-label="主视图">
+      <div class="workspace-title"><h2>雨后林沿录音</h2><button id="sample" type="button">重载样例</button></div>
+      <div id="view"></div>
+      <p id="status" role="status" aria-live="polite">载入样例中…</p>
+    </section>
+    <section class="control" aria-label="输入与导出">
+      <h2>操作</h2><form id="controls"></form>
+      <div class="actions">
+        <button id="run" class="primary" type="button">扫描录音</button>
+        <label class="upload">载入 WAV<input id="asset" type="file"></label>
+        <button id="download" type="button" disabled>下载候选报告</button>
+        
+      </div>
+      <details><summary>编辑计算输入</summary><textarea id="document" aria-label="计算输入 JSON" rows="10" spellcheck="false"></textarea><button id="apply-document" type="button">应用 JSON</button></details>
+      <section id="evidence" aria-label="结果证据"></section>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

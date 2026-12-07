@@ -1,0 +1,56 @@
+{
+  "project_shape": "fullstack",
+  "language": "JavaScript",
+  "platforms": [
+    "Linux"
+  ],
+  "runtime": "Node.js >=20",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "wave",
+      "command": "node tools/check.js wave"
+    },
+    {
+      "workflow_id": "window",
+      "command": "node tools/check.js window"
+    },
+    {
+      "workflow_id": "ridge",
+      "command": "node tools/check.js ridge"
+    },
+    {
+      "workflow_id": "motif",
+      "command": "node tools/check.js motif"
+    },
+    {
+      "workflow_id": "search",
+      "command": "node tools/check.js search"
+    },
+    {
+      "workflow_id": "suppression",
+      "command": "node tools/check.js suppression"
+    },
+    {
+      "workflow_id": "boundary",
+      "command": "node tools/check.js boundary"
+    },
+    {
+      "workflow_id": "preview",
+      "command": "node tools/check.js preview"
+    },
+    {
+      "workflow_id": "report",
+      "command": "node tools/check.js report"
+    },
+    {
+      "workflow_id": "budget",
+      "command": "node tools/check.js budget"
+    }
+  ]
+}
