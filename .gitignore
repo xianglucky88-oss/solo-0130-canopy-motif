@@ -1,21 +1,54 @@
+# Node.js 依赖、编译和测试产物
 node_modules/
+.npm/
 build/
 dist/
+out/
 coverage/
+.nyc_output/
 .cache/
-.local/
-.DS_Store
-*.log
+.eslintcache
+*.tsbuildinfo
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.node
+a.out
+
+# 本地环境变量和机密文件
 .env
 .env.*
 .envrc
+.envrc.*
+.envvars
 .direnv/
+.local/
+.npmrc.local
 !.env.example
 !.env.sample
 !.env.template
 !.env.*.example
 !.env.*.sample
 !.env.*.template
+!.envrc.example
+
+# 编辑器、系统和诊断文件
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+
+# 私有题稿和内部复核材料
+/task-private/
+/*-task-private/
+/.internal/
+/*-cc-prompts.md
+/*-cc-prompts-history.md
 
 # 本机下载的复听与合辑交付文件
 /listening-montage.wav
