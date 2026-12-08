@@ -183,6 +183,42 @@
       "used_by": [
         "report"
       ]
+    },
+    {
+      "id": "listening-desk",
+      "path": "domain/listening-desk.js",
+      "responsibility": "组织原音复听并输出确认合辑",
+      "used_by": [
+        "review_mask",
+        "review_montage"
+      ]
+    },
+    {
+      "id": "review-annotations",
+      "path": "domain/review-annotations.js",
+      "responsibility": "将整数采样屏蔽和人工决定关联至候选",
+      "used_by": [
+        "review_mask",
+        "review_montage"
+      ]
+    },
+    {
+      "id": "review-selection",
+      "path": "domain/review-selection.js",
+      "responsibility": "结合人工决定与候选竞争重算待审队列",
+      "used_by": [
+        "review_mask",
+        "review_montage"
+      ]
+    },
+    {
+      "id": "cue-montage",
+      "path": "domain/cue-montage.js",
+      "responsibility": "生成带原音坐标映射的 PCM/WAV",
+      "used_by": [
+        "review_mask",
+        "review_montage"
+      ]
     }
   ],
   "workflows": [
@@ -367,6 +403,42 @@
         "search",
         "run"
       ]
+    },
+    {
+      "id": "review_mask",
+      "name": "原音区间屏蔽",
+      "entry": "POST /api/canopy-motif/listening",
+      "success": "屏蔽先于候选竞争，触及屏蔽区的候选被排除",
+      "failure": "原候选落入屏蔽区时拒绝接受记录",
+      "verification": "node tools/check.js review_mask",
+      "steps": [
+        "原音区间屏蔽",
+        "屏蔽先于候选竞争，触及屏蔽区的候选被排除"
+      ],
+      "module_ids": [
+        "listening-desk",
+        "review-annotations",
+        "review-selection",
+        "cue-montage"
+      ]
+    },
+    {
+      "id": "review_montage",
+      "name": "复听决定与合辑",
+      "entry": "POST /api/canopy-motif/listening",
+      "success": "接受项按原音顺序输出 WAV 和源采样映射",
+      "failure": "无效或冲突决定不能进入合辑",
+      "verification": "node tools/check.js review_montage",
+      "steps": [
+        "复听决定与合辑",
+        "接受项按原音顺序输出 WAV 和源采样映射"
+      ],
+      "module_ids": [
+        "listening-desk",
+        "review-annotations",
+        "review-selection",
+        "cue-montage"
+      ]
     }
   ],
   "complexity": {
@@ -410,6 +482,14 @@
       {
         "id": "budget",
         "description": "在有界 FFT 帧和速度集合内搜索"
+      },
+      {
+        "id": "review_mask",
+        "description": "屏蔽先于候选竞争，触及屏蔽区的候选被排除"
+      },
+      {
+        "id": "review_montage",
+        "description": "接受项按原音顺序输出 WAV 和源采样映射"
       }
     ]
   }

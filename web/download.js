@@ -7,3 +7,8 @@ export function download(name, content) {
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+
+export function exportListening(value) {
+  const bytes = Uint8Array.from(atob(value.wave), char => char.charCodeAt(0));
+  return download('listening-montage.wav', new Blob([bytes], { type:'audio/wav' }));
+}

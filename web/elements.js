@@ -12,15 +12,7 @@ export function field(form, label, name, type, value, attributes = {}) {
   return input;
 }
 
-export function choice(form, label, name, options, value) {
-  const select = element('select', undefined, element('label', label, form));
-  select.name = name;
-  for (const [key, text] of options) element('option', text, select).value = key;
-  select.value = value;
-  return select;
-}
-
-export function table(parent, headings, rows) {
+export function cueTable(parent, headings, rows) {
   const list = element('table', undefined, parent);
   const columns = element('tr', undefined, element('thead', undefined, list));
   for (const heading of headings) element('th', heading, columns).scope = 'col';

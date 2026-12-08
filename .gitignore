@@ -16,3 +16,6 @@ coverage/
 !.env.*.example
 !.env.*.sample
 !.env.*.template
+
+# 本机下载的复听与合辑交付文件
+/listening-montage.wav

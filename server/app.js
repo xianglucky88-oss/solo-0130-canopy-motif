@@ -3,8 +3,9 @@ import { run } from '../domain/run.js';
 import { example } from '../domain/example.js';
 import { InputError } from '../domain/validate.js';
 import { staticAsset } from './static.js';
-import { readDocument, RequestError } from './request.js';
+import { readDocument, readListening, RequestError } from './request.js';
 import { paths, maxBody } from './config.js';
+import { reviewRecording, listeningSample } from '../domain/listening-desk.js';
 
 function json(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -19,6 +20,17 @@ export function createApp() {
       const path = new URL(req.url, 'http://localhost').pathname;
       if (req.method === 'GET' && path === paths.example) {
         json(res, 200, example());
+        return;
+      }
+      if (path === paths.listening) {
+        if (req.method === 'GET') {
+          json(res, 200, listeningSample());
+        } else if (req.method === 'POST') {
+          json(res, 200, reviewRecording(await readListening(req)));
+        } else {
+          res.setHeader('Allow', 'GET, POST');
+          throw new RequestError(405, '复听与合辑只接受 GET 或 POST');
+        }
         return;
       }
       if (path === paths.run) {

@@ -26,6 +26,13 @@
       <section id="evidence" aria-label="结果证据"></section>
     </section>
   </main>
+  <section id="listening-panel" class="workspace" aria-labelledby="listening-title">
+    <div class="workspace-title"><h2 id="listening-title">复听与合辑</h2><button data-example type="button">载入复听与合辑样例</button></div>
+    <details><summary>编辑复听与合辑输入</summary><textarea data-input aria-label="复听与合辑 JSON" rows="9" spellcheck="false"></textarea></details>
+    <div class="actions"><button data-run class="primary" type="button">运行复听与合辑</button><button data-export type="button" disabled>下载合辑 WAV</button></div>
+    <p data-status role="status" aria-live="polite"></p>
+    <div data-result></div>
+  </section>
   <script type="module" src="/app.js"></script>
 </body>
 </html>

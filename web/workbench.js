@@ -1,4 +1,4 @@
-import { element, table } from './elements.js';
+import { element, cueTable } from './elements.js';
 import { recording } from './sound.js';
 import { frequencyView } from './frequency-view.js';
 import { apply, controls } from './motif-controls.js';
@@ -25,7 +25,7 @@ export function present({ view, evidence, result, input }) {
   const show = frequencyView(view,result);
   const audio = recording(view,input.wave);
   element('h2',`${result.label} · 候选区间`,evidence);
-  const rows = table(evidence,['起止（秒）','得分','倍率'],result.events.map(row => [
+  const rows = cueTable(evidence,['起止（秒）','得分','倍率'],result.events.map(row => [
     `${row.fromSeconds.toFixed(3)}–${row.toSeconds.toFixed(3)}`,row.score.toFixed(3),row.tempo,
   ]));
   rows.forEach((row,index) => {

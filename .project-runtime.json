@@ -51,6 +51,14 @@
     {
       "workflow_id": "budget",
       "command": "node tools/check.js budget"
+    },
+    {
+      "workflow_id": "review_mask",
+      "command": "node tools/check.js review_mask"
+    },
+    {
+      "workflow_id": "review_montage",
+      "command": "node tools/check.js review_montage"
     }
   ]
 }

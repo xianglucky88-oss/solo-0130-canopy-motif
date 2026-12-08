@@ -10,10 +10,14 @@ export async function getExample() {
   return value(await fetch(paths.example));
 }
 
-export async function compute(input) {
-  return value(await fetch(paths.run, {
+async function submit(route, input) {
+  return value(await fetch(route, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   }));
 }
+
+export const compute = input => submit(paths.run, input);
+export const listeningSample = async () => value(await fetch(paths.listening));
+export const reviewRecording = input => submit(paths.listening, input);

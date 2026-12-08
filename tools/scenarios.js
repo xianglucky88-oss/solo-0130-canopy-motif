@@ -1,3 +1,5 @@
+import { decode } from '../domain/samples.js';
+import { reviewRecording, listeningSample } from '../domain/listening-desk.js';
 import assert from 'node:assert/strict';
 import { run } from '../domain/run.js';
 import { example, waveFile } from '../domain/example.js';
@@ -9,6 +11,31 @@ function scan(alter = () => {}) {
 }
 
 export const scenarios = {
+  review_mask() {
+    const input = listeningSample();
+    const cue = reviewRecording(input).pending[0];
+    input.review.exclude = [{ from:cue.fromSample, to:cue.toSample }];
+    assert(reviewRecording(input).maskedCount > 0);
+    assert(reviewRecording(input).pending.every(row => row.fromSample >= cue.toSample || row.toSample <= cue.fromSample));
+    input.review.votes = [{ cue:cue.cue, action:'accept' }];
+    assert.throws(() => reviewRecording(input), /落入屏蔽区/);
+  },
+  review_montage() {
+    const input = listeningSample();
+    const original = decode(input.wave);
+    const pending = reviewRecording(input).pending;
+    assert(pending.length >= 2);
+    input.review.votes = [...pending].reverse().map(item => ({ cue:item.cue, action:'accept' }));
+    const result = reviewRecording(input);
+    const output = decode(result.montage.wave);
+    assert.equal(output.rate,result.rate);
+    const [first,second] = result.montage.map;
+    assert.equal(second.clipFrom - first.clipTo, Math.round(result.rate * .15));
+    assert.deepEqual(output.samples.slice(first.clipTo,second.clipFrom),new Float64Array(second.clipFrom - first.clipTo));
+    assert.deepEqual(output.samples.slice(second.clipFrom,second.clipTo),original.samples.slice(second.sourceFrom,second.sourceTo));
+    input.review.votes[0].cue = 'stale';
+    assert.throws(() => reviewRecording(input), /候选号已失效/);
+  },
   wave() {
     assert.equal(scan().rate,8000);
     assert.equal(scan().sampleCount,24000);

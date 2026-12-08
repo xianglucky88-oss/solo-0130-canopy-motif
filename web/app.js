@@ -1,5 +1,6 @@
 import { getExample, compute } from './http.js';
 import { download } from './download.js';
+import { mountListening } from './listening-workspace.js';
 import * as workbench from './workbench.js';
 
 const { setup, nextInput, importAsset, present, filename } = workbench;
@@ -92,3 +93,5 @@ saveInput?.addEventListener('click', () => {
   if (current) download(workbench.inputFilename, current.input);
 });
 reset();
+
+mountListening(at('listening-panel'));
